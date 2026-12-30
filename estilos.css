@@ -1,0 +1,126 @@
+:root {
+  --tinta: #173d35;
+  --suave: #5b736b;
+  --hoja: #fffdf6;
+  --linea: #c3cfbf;
+  --verde: #c1edaf;
+}
+* { box-sizing: border-box }
+body {
+  margin: auto;
+  padding: 0 36px 50px;
+  max-width: 1120px;
+  background: #eff2e4;
+  color: var(--tinta);
+  font: 16px/1.4 "Segoe UI", system-ui, sans-serif;
+}
+header, h1, .fila, li, .grupo, #personas, #agregar, button, #incluidos {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header, .fila, #pagos li { justify-content: space-between }
+header { padding: 26px 0 21px; border-bottom: 1px solid }
+h1, h2, ul { padding: 0; margin: 0 }
+h1, h2, .total { font-family: Georgia, serif; font-weight: bold; letter-spacing: -1.2px }
+h1 { font-size: 43px; letter-spacing: -2px; line-height: 1 }
+h1 svg { width: 58px }
+h2 { font-size: 30px; line-height: 1.14 }
+ul { list-style: none; margin: 24px 0 }
+li { padding: 17px 0; font-size: 18px; font-weight: 600 }
+li + li { border-top: 1px dashed var(--linea) }
+li div, li span { min-width: 0; overflow-wrap: anywhere }
+li b { margin-left: auto; font: bold 18px Consolas, monospace }
+small { display: block; margin-top: 3px; color: var(--suave); font-size: 14px; font-weight: 400 }
+button, input, select { font: inherit; color: inherit; border-radius: 8px }
+button {
+  border: none;
+  background: var(--tinta);
+  color: white;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  justify-content: center;
+  padding: 11px 16px;
+}
+button:hover { opacity: .85 }
+button:disabled { opacity: .45; cursor: default }
+#nueva, #cancelar { background: transparent; color: inherit; border: 1px solid; border-radius: 30px }
+input, select { padding: 9px 12px; border: 1px solid #97ac9c; background: var(--hoja) }
+.grupo { flex-wrap: wrap; gap: 16px; padding: 30px 0 39px }
+.grupo h2 { font-size: 23px; letter-spacing: -.8px }
+#personas { flex-wrap: wrap; gap: 6px }
+#personas span {
+  border-radius: 40px;
+  padding: 7px 16px;
+  font-weight: 600;
+  background: var(--verde);
+  overflow-wrap: anywhere;
+}
+#personas span:nth-child(3n+2) { background: #ffccb0 }
+#personas span:nth-child(3n) { background: #d7d6f7 }
+#agregar { margin-left: auto; gap: 6px }
+#agregar input { width: 132px }
+.quitar { background: none; color: var(--suave); padding: 5px; margin: 0; font: 21px/1 Arial }
+#personas .quitar { display: inline; padding: 0 0 0 9px }
+.quitar:hover { color: #ad3225 }
+.columnas { display: grid; grid-template-columns: 1.18fr 1fr; gap: 7% }
+.ticket {
+  padding: 29px 33px 36px;
+  background: var(--hoja);
+  position: relative;
+  box-shadow: 0 4px 18px #243b2410;
+  align-self: start;
+}
+.ticket::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -9px;
+  height: 10px;
+  background: linear-gradient(135deg,var(--hoja) 50%,transparent 51%) left/18px 100%,
+              linear-gradient(-135deg,var(--hoja) 50%,transparent 51%) left/18px 100%;
+}
+#abrir { background: #ffd0af; color: var(--tinta) }
+.total { font-size: 25px; border-top: 3px double; padding-top: 20px }
+.total strong { font-size: 32px }
+.resultado { padding-top: 32px }
+.resultado h2 { font-size: clamp(30px, 3.1vw, 41px) }
+#pagos { margin: 22px 0 28px }
+#pagos li { padding: 18px 0; border-bottom: 1px solid var(--linea); border-top: 0 }
+#pagos i { font-style: normal; color: #357350; margin: 0 7px }
+#pagos b { font-size: 20px }
+#copiar { width: 100%; padding: 15px; font-size: 16px }
+#copiar svg { width: 18px }
+#aviso { text-align: center; font-size: 14px }
+dialog { width: min(430px,94vw); padding: 28px; border: 0; color: inherit; background: var(--hoja); border-radius: 16px }
+dialog::backdrop { background: #082b2580 }
+#anotar, label { display: grid; gap: 6px }
+#anotar { gap: 16px; font-weight: 600 }
+label input, select { min-width: 0; font-weight: 400 }
+fieldset { min-width: 0; border: 1px solid var(--linea); border-radius: 8px }
+#incluidos { flex-wrap: wrap; font-weight: 400; gap: 10px }
+#incluidos label { display: flex; overflow-wrap: anywhere; cursor: pointer }
+input[type=checkbox] { accent-color: var(--tinta); width: 17px }
+@media (max-width: 840px) {
+  body { max-width: 620px; padding-inline: 18px }
+  .columnas { display: block }
+  .grupo { padding: 22px 0; display: grid }
+  #agregar { margin-left: 0 }
+  #agregar input { flex: 1; min-width: 0 }
+  .ticket { padding: 20px 16px 23px }
+  .resultado { padding: 48px 6px 0 }
+  h1 { font-size: 32px; gap: 6px }
+  h1 svg { width: 41px }
+  h2, .total { font-size: 24px }
+  .total strong { font-size: 26px }
+  li { font-size: 16px; gap: 5px }
+  li b { font-size: 16px }
+  button { font-size: 14px; padding: 11px }
+  .fila { flex-wrap: wrap }
+}
+@media(max-width: 365px) {
+  h1 { font-size: 28px }
+  h1 svg { width: 34px }
+  #nueva { font-size: 13px }
+  dialog { padding: 16px }
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vaquita · Gastos compartidos</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script defer src="cuentas.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <h1>
+    <svg viewBox="0 0 66 58" aria-hidden="true" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+      <path fill="#fffdf6" d="M16 15Q9 9 15 2Q18 9 24 9M50 15Q57 9 51 2Q48 9 42 9"/>
+      <path fill="currentColor" d="M16 14Q6 10 2 17Q6 28 17 23M50 14Q60 10 64 17Q60 28 49 23"/>
+      <path fill="#fffdf6" d="M14 26Q10 8 33 8Q56 8 52 26L49 44H17Z"/>
+      <path fill="currentColor" d="M16 16Q23 9 32 10Q31 28 16 30Z"/>
+      <circle cx="23" cy="23" r="2.6" fill="white" stroke="none"/><circle cx="43" cy="23" r="2.6" fill="currentColor" stroke="none"/>
+      <rect x="11" y="31" width="44" height="23" rx="11.5" fill="#ffb590"/>
+      <path d="M24 40v4m18-4v4" stroke-linecap="round"/>
+    </svg> vaquita
+  </h1>
+  <button id="nueva">Nueva cuenta</button>
+</header>
+<main>
+  <section class="grupo">
+    <h2>¿Quiénes van?</h2>
+    <div id="personas"></div>
+    <form id="agregar">
+      <input id="nombre" aria-label="Nombre" placeholder="Nombre" maxlength="20" required autocomplete="off">
+      <button>Agregar</button>
+    </form>
+  </section>
+  <div class="columnas">
+    <section class="ticket">
+      <div class="fila"><h2>Gastos</h2><button id="abrir">+ Anotar gasto</button></div>
+      <ul id="gastos"></ul>
+      <div class="fila total">Total <strong id="total"></strong></div>
+    </section>
+    <section class="resultado">
+      <h2>Así quedan a mano</h2>
+      <ul id="pagos"></ul>
+      <button id="copiar">
+        <svg viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M14 5V2H2v12h3"/></svg>
+        <span>Copiar cuentas</span>
+      </button>
+      <p id="aviso" role="status"></p>
+    </section>
+  </div>
+</main>
+<dialog>
+  <form id="anotar">
+    <h2>Anotar gasto</h2>
+    <label>Concepto<input name="concepto" required maxlength="50" placeholder="Ej. Casetas" autocomplete="off"></label>
+    <label>Importe en pesos<input name="importe" type="number" min="0.01" max="999999.99" step="0.01" placeholder="0.00" required></label>
+    <label>Pagó<select name="pago" required></select></label>
+    <fieldset><legend>Se divide entre</legend><div id="incluidos"></div></fieldset>
+    <div class="fila"><button id="cancelar" type="button">Cancelar</button><button>Guardar gasto</button></div>
+  </form>
+</dialog>
+</body>
+</html>
